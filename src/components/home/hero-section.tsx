@@ -14,7 +14,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 /* ------------------------------------------------------------------ *
- *  BMW 520d scroll-scrubbed hero.
+ *  BMW M5 scroll-scrubbed hero.
  *
  *  A short cinematic clip (turn -> bonnet opens -> engine rises
  *  out and separates into an exploded view) is split into still frames and drawn to a <canvas>.
@@ -36,60 +36,51 @@ const FALLBACK = { dir: "/cars/demo-spin", count: 72 };
 const framePath = (dir: string, i: number) =>
   `${dir}/frame_${String(i).padStart(3, "0")}.webp`;
 
-/* Each chapter matches one beat of the clip (VID-20261126-WA0060.mp4, ~10s):
- *  0.00-0.18  front view on the stage
- *  0.18-0.45  doors open while the camera circles the car
- *  0.45-0.68  bonnet lifts
- *  0.68-0.84  engine rises out of the bay
- *  0.84-1.00  engine separates into an exploded view
+/* Each chapter matches one beat of the clip (BMW_M5.mp4, ~5s):
+ *  0.00-0.35  front view, headlights power up
+ *  0.35-0.60  camera glides over the bonnet into the cabin
+ *  0.60-0.82  through the cabin and out past the rear
+ *  0.82-1.00  pull back to the full rear view
  */
 const chapters = [
   {
     from: 0,
-    to: 0.18,
-    kicker: "BMW 520d M SPORT",
-    heading: "Presence, From Every Angle.",
-    body: "Scroll to walk around it.",
+    to: 0.35,
+    kicker: "BMW M5",
+    heading: "Born on the Track.",
+    body: "Scroll to step inside.",
     align: "left" as const,
   },
   {
-    from: 0.18,
-    to: 0.45,
-    kicker: "STEP INSIDE",
-    heading: "Room for Every Journey.",
-    body: "Comfort and space front and rear, finished to BMW standards.",
+    from: 0.35,
+    to: 0.6,
+    kicker: "INSIDE THE CABIN",
+    heading: "Every Seat, First Class.",
+    body: "M sport seats, hand-finished leather and tech that stays out of your way.",
     align: "right" as const,
   },
   {
-    from: 0.45,
-    to: 0.68,
-    kicker: "LOOK UNDER THE BONNET",
-    heading: "Nothing Hidden.",
-    body: "Every car we sell is inspected inside and out.",
+    from: 0.6,
+    to: 0.82,
+    kicker: "4.4 V8 TWIN-TURBO",
+    heading: "Power, Unleashed.",
+    body: "Supercar pace with room for the whole family.",
     align: "left" as const,
   },
   {
-    from: 0.68,
-    to: 0.84,
-    kicker: "2.0 DIESEL · 48V MILD HYBRID",
-    heading: "Efficiency, Engineered In.",
-    body: "Effortless torque for the motorway, frugal enough for every day.",
-    align: "right" as const,
-  },
-  {
-    from: 0.84,
+    from: 0.82,
     to: 1,
-    kicker: "EVERY PART CHECKED",
+    kicker: "READY WHEN YOU ARE",
     heading: "Your Next Drive Starts Here.",
     body: "Inspected, warrantied and ready to drive away.",
-    align: "left" as const,
+    align: "right" as const,
   },
 ];
 
 const specs = [
-  { label: "Power", value: "197", unit: "hp" },
-  { label: "Torque", value: "400", unit: "Nm" },
-  { label: "0–62 mph", value: "7.3", unit: "s" },
+  { label: "Power", value: "600", unit: "hp" },
+  { label: "Torque", value: "750", unit: "Nm" },
+  { label: "0–62 mph", value: "3.4", unit: "s" },
 ];
 
 function Chapter({
@@ -236,9 +227,9 @@ export function HeroSection() {
 
   /* ---- overlay motion ---- */
   const hintOpacity = useTransform(progress, [0, 0.04], [1, 0]);
-  const specsOpacity = useTransform(progress, [0.69, 0.73, 0.82, 0.85], [0, 1, 1, 0]);
-  const ctaOpacity = useTransform(progress, [0.88, 0.97], [0, 1]);
-  const ctaY = useTransform(progress, [0.88, 0.97], [24, 0]);
+  const specsOpacity = useTransform(progress, [0.62, 0.66, 0.78, 0.82], [0, 1, 1, 0]);
+  const ctaOpacity = useTransform(progress, [0.86, 0.96], [0, 1]);
+  const ctaY = useTransform(progress, [0.86, 0.96], [24, 0]);
   const glow = useTransform(progress, [0, 0.5, 1], [0.35, 0.15, 0.5]);
 
   const pct = frameCount ? Math.round((loaded / frameCount) * 100) : 0;
@@ -248,8 +239,8 @@ export function HeroSection() {
     <section
       ref={pinRef}
       className="relative bg-black"
-      style={{ height: "700vh" }}
-      aria-label="BMW 520d scroll showcase"
+      style={{ height: "500vh" }}
+      aria-label="BMW M5 scroll showcase"
     >
       <div className="sticky top-0 h-screen w-full overflow-hidden bg-black">
         {/* video sits below the fixed header (88px mobile, 96px sm+) so nothing is hidden behind it */}

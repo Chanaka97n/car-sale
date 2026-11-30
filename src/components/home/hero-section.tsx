@@ -187,10 +187,9 @@ export function HeroSection() {
     ctx.fillStyle = "#000";
     ctx.fillRect(0, 0, w, h);
 
-    // Fit the whole frame so the top is never cropped; on tall phone screens
-    // zoom in slightly so the car isn't tiny (sides crop, top stays intact).
-    const contain = Math.min(w / img.naturalWidth, h / img.naturalHeight);
-    const scale = w >= h ? contain : contain * 1.15;
+    // Always span the full width, edge to edge. If that makes the frame taller
+    // than the area, trim top and bottom equally; if shorter, center it.
+    const scale = w / img.naturalWidth;
     const dw = img.naturalWidth * scale;
     const dh = img.naturalHeight * scale;
     ctx.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
